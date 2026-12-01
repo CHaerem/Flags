@@ -383,13 +383,10 @@ To deploy the flag display application to your Raspberry Pi:
 
 ### Updating the Application
 
-If you need to update the application:
-
-1. Copy the updated files to the Pi
-2. Restart the service:
-   ```bash
-   sudo systemctl restart flag-api.service
-   ```
+The FlagPi runs NixOS from the Homelab repo (`linux-2`, `modules/flag-display.nix`).
+It pulls `trunk` by itself every ten minutes and restarts the service when the
+code has changed, so merging to `trunk` is the deploy. The manual steps above
+are for a plain Raspberry Pi OS install.
 
 ### Troubleshooting
 
